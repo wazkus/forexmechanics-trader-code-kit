@@ -1,0 +1,24 @@
+//@version=6
+indicator("Daily range vs ATR (awareness tool)", overlay=false)
+
+if not timeframe.isintraday
+    runtime.error("Use a time-based intraday chart below 1D.")
+
+atrLen  = input.int(14, "ATR length", minval=2)
+warnPct = input.int(80, "Alert when day range reaches % of ATR", minval=10, maxval=200)
+
+// Historical: last confirmed D value, updated at the END of each D period.
+// Realtime: developing D values; elapsed realtime readings can repaint after reload.
+dayHigh = request.security(syminfo.tickerid, "D", high,            lookahead=barmerge.lookahead_off)
+dayLow  = request.security(syminfo.tickerid, "D", low,             lookahead=barmerge.lookahead_off)
+dayAtr  = request.security(syminfo.tickerid, "D", ta.atr(atrLen),  lookahead=barmerge.lookahead_off)
+
+rangePct = dayAtr > 0 ? 100.0 * (dayHigh - dayLow) / dayAtr : na
+
+plot(rangePct, "Day range as % of ATR", linewidth=2)
+hline(100, "100% of ATR")
+hline(warnPct, "Alert level", linestyle=hline.style_dotted)
+
+alertcondition(ta.crossover(rangePct, warnPct),
+     title="Range reached % of ATR",
+     message="Daily range reached your % of ATR — re-read the plan before any new entry.")

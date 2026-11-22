@@ -1,0 +1,22 @@
+//@version=6
+indicator("Trading-plan session windows", overlay=true)
+
+if not timeframe.isintraday
+    runtime.error("Use a time-based intraday chart below 1D.")
+
+// Replace with the exact IANA zone declared in your trading plan (e.g. UTC, Europe/London, America/New_York).
+tz   = input.string("Europe/London", "Plan IANA time zone")
+win1 = input.session("0800-1200", "Window 1")
+win2 = input.session("1300-1700", "Window 2")
+
+weekdaysOnly = input.bool(true, "Monday to Friday only")
+days = weekdaysOnly ? ":23456" : ":1234567"
+
+inWin = not na(time(timeframe.period, win1 + days, tz)) or not na(time(timeframe.period, win2 + days, tz))
+
+bgcolor(inWin ? color.new(color.teal, 88) : na, title="Inside a plan window")
+
+windowJustClosed = inWin[1] and not inWin
+alertcondition(windowJustClosed,
+     title="Plan window closed",
+     message="Your trading window just closed — manage open positions only, no new entries.")

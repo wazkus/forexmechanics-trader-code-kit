@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or analytical verification suite, please cite it below."
+title: "ForexMechanics Trader Code Kit"
+version: "1.5.0"
+date-released: "2026-11-22"
+type: software
+license: MIT
+authors:
+  - family-names: "Wasiński"
+    given-names: "Jarosław"
+    website: "https://forexmechanics.com/author/jaroslaw-wasinski/"
+url: "https://forexmechanics.com/toolkit/trader-code-kit/"
+keywords:
+  - forex
+  - position sizing
+  - risk of ruin
+  - monte carlo
+  - prop firm simulation
+  - trading journal
